@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Should this even be AI?</title>
+<meta name="claude:search" content="A short decision quiz that tells you whether a work task should go to AI. Answer up to seven questions and watch six possible verdicts get crossed out until one is left, with the reason, the biggest risk and a first step. Cream page with purple serif type. Also known as an AI readiness check, AI use case screener or do I need an AI agent quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#faf6f0,#171022);--card:light-dark(#fff,#231933);--warm:light-dark(#f4ede2,#1f162e);--line:light-dark(#e0d6c7,#43345c);--ink:light-dark(#2a2520,#f6f0e7);--mute:light-dark(#6b6258,#beb2cc);--pri:light-dark(#4b2e83,#cbb8f5);--btn:light-dark(#4b2e83,#cbb8f5);--btnink:light-dark(#fff,#1c1230);--field:light-dark(#4b2e83,#36206286);--cyan:#2db8e8;--disp:Fraunces,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:var(--pri);text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+header{padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px}
+header img{width:32px;height:32px}header b{font:500 21px var(--disp)}header span{color:var(--mute)}header a{margin-left:auto;min-height:44px;display:flex;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;min-height:44px;font-size:15px}.pill:hover{border-color:var(--pri)}
+.go{border:0;background:var(--btn);color:var(--btnink);border-radius:99px;padding:12px 24px;min-height:48px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute);font-size:15px}
+.cta{background:var(--warm);border-top:1px solid var(--line)}.cta .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.cta h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}.cta .row{margin-top:20px}.cta .two{display:grid;gap:20px;align-content:start}
+.cta h3{font-size:21px;margin-bottom:4px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:760px){.cta .in{grid-template-columns:minmax(0,1fr)}header a{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.top h1{font-size:clamp(34px,5vw,54px)}.top p{margin-top:12px;max-width:60ch;font-size:18px;color:var(--mute)}
+.play{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(22px,3vw,36px);align-items:start}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,30px);box-shadow:0 8px 24px #2a252014}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+#task{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 14px;min-height:48px}
+.chips{margin:10px 0 22px;gap:8px}.chips .pill{font-size:14px;padding:6px 13px}
+.ask h2{font-size:clamp(23px,2.6vw,29px);margin:2px 0 14px;outline:0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;border-radius:10px;padding:12px 16px;margin-top:8px;min-height:48px;line-height:1.4;transition:.15s}.opt:hover,.opt[aria-pressed=true]{border-color:var(--pri);background:var(--warm)}
+.foot{justify-content:space-between;margin-top:14px;min-height:44px}
+.link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--pri);text-decoration:underline;text-underline-offset:3px}
+.board h2{font:600 15px Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-bottom:6px}
+.board ul{list-style:none;margin:0;padding:0}.board li{font:500 clamp(25px,3.1vw,36px)/1.15 var(--disp);letter-spacing:-.01em;color:var(--pri);padding:11px 0;border-bottom:1px solid var(--line);transition:color .2s}
+.board li.out{color:var(--mute);opacity:.62;text-decoration:line-through;text-decoration-thickness:2px}
+#res{background:#4b2e83;color:#fff}#res h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;margin:6px 0 16px;outline:0}
+#res .lead{font-size:20px;max-width:58ch;line-height:1.5}#res .for{color:#cdeffb;overflow-wrap:anywhere}
+#res .row{margin-top:24px}#res .go{background:#fff;color:#4b2e83}#res .pill{background:none;color:#fff;border-color:#a78fd6}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.5vw,44px)}.cols h2{font-size:25px;margin-bottom:10px}.cols ul{margin:0;padding-left:20px}.cols li{margin-bottom:8px}
+.ans{border-top:1px solid var(--line);margin-top:36px;padding-top:22px}.ans h2{font-size:25px;margin-bottom:8px}
+.ans button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;min-height:44px}.ans button span:last-child{color:var(--pri);text-decoration:underline}.ans button span:first-child{color:var(--mute)}
+@media(max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;padding:3px}.chips .pill{flex:none}.play,.cols{grid-template-columns:minmax(0,1fr)}.board li{font-size:21px;padding:7px 0}.ans button{grid-template-columns:minmax(0,1fr) auto}.ans button span:first-child{grid-column:1/-1}.ans button{gap:2px 12px}}
+</style></head><body>
+<header><div class="in"><img src="data:image/png;base64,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" alt=""><b>AI, actually.</b><span>by Aislin Consulting</span><a href="https://www.aislinconsulting.com">aislinconsulting.com</a></div></header>
+<main>
+<section class="band top" id="quiz"><div class="in"><h1>Should this even be AI?</h1><p>Pick one task you're thinking of handing to AI. Answer up to seven questions and I'll tell you whether it's a good idea.</p>
+<div class="play"><div class="ask"><label for="task">The task</label><input id="task" maxlength="90" autocomplete="off" value="Answering the same customer questions"><div class="row chips" id="chips"></div>
+<p class="mute" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="opts"></div><div class="row foot"><button class="link" id="back">Back</button></div></div>
+<div class="board"><h2 id="left" aria-live="polite"></h2><ul id="list"></ul></div></div></div></section>
+<div id="done" hidden><section class="band" id="res"><div class="in"><p class="for" id="for"></p><h1 id="vt" tabindex="-1"></h1><p class="lead" id="vl"></p><div class="row"><button class="go" id="copy">Copy my verdict</button><button class="pill" id="again">Try another task</button></div></div></section>
+<section class="band"><div class="in"><div class="cols"><div><h2>What decided it</h2><ul id="why"></ul></div><div><h2>Biggest risk</h2><p id="risk"></p></div><div><h2>Monday morning</h2><p id="mon"></p><p style="margin-top:14px">I wrote about this: <a id="read"></a></p></div></div>
+<div class="ans"><h2>Your answers</h2><p class="mute">Change one and see whether the verdict moves.</p><div id="ans"></div></div></div></section></div>
+</main>
+<section class="band" id="fact" style="border-top:1px solid var(--line)"><div class="in"><h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:10px">There's no AI in this quiz</h2><p style="max-width:66ch">The rules are fixed and there's one right answer for each set of answers, so I used ordinary code. Your answers stay in your browser and I can't see them.</p></div></section>
+<section class="band cta"><div class="in"><div><h2>I'm Samantha Leach.</h2><p>I run Aislin Consulting. I work as a fractional CTO for small businesses and help people adopt AI without the hype, which includes telling them when they don't need it.</p><div class="row"><a class="go" href="https://www.aislinconsulting.com/strategy-session">Book a strategy session</a></div></div>
+<div class="two"><div><h3>Read AI, actually.</h3><p>My newsletter on what works, and what I've broken along the way. <a href="https://www.linkedin.com/newsletters/ai-actually-7471273752962527232/">Subscribe on LinkedIn</a></p></div><div><h3>Learn it in five minutes flat</h3><p>Short classes in plain English, with other people doing real work. <a href="https://www.skool.com/ai-actually">Join the community on Skool</a></p></div></div></div></section>
+<footer><div class="in">AI, actually. is a program of Aislin Consulting Inc. <a href="https://www.aislinconsulting.com">aislinconsulting.com</a><br>For general information only. It isn't legal, security or compliance advice.</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TASKS=['Sorting a shared inbox','Writing the weekly status report','Copying invoices into accounting','Screening resumes','Getting the team to use the CRM'];
+const Q=[
+['kind','What does the task mostly take?',['Following fixed steps that have one right answer','Reading, sorting or drafting, where close is good enough','Judgment that comes from experience','Getting people to agree or do something differently'],'What it takes'],
+['how','How does it get done today?',['The same way every time','Mostly the same, with a few exceptions','It depends on who is doing it',"Honestly, nobody could tell you"],'How it gets done'],
+['ppl','How do the people who do it feel about changing it?',["They'd hand it over today","Skeptical, but they'll try it",'They ignored the last tool we gave them',"They don't know about this idea yet"],'The people'],
+['info','What information does it use?',['Public or harmless','Internal, but not sensitive','Personal, financial or confidential','It lives in six places and none of them agree'],'The information'],
+['freq','How often does it happen?',['Every day','Every week','About once a month','A few times a year'],'How often'],
+['bad','What happens when the result is wrong?',['Someone fixes it in a minute','Rework and some embarrassment','It costs a customer or real money',"It affects someone's job, health or rights"],'A wrong result'],
+['chk','Can someone check the result before it goes anywhere?',['Yes, at a glance','Yes, but it takes real time',"Someone could, but nobody has time","No, you'd find out later"],'Checking it']];
+const N='https://www.aislinconsulting.com/newsletter/';
+const V={
+agent:['Yes, build the agent.',"This one's a good fit. It happens often, a mistake is cheap, and someone can spot a bad result at a glance.","It works well for a month and people stop looking at it. Agents drift, and they tend to report that everything went fine.","Write down what a good result looks like and collect ten real examples. Run the agent on those ten before it touches anything live, and name the person who can switch it off.",'You Can\'t Set It and Forget It','you-cant-set-it-and-forget-it'],
+human:['Use AI, but keep a person on it.',"AI can take the first pass. A person reviews it and owns the result.","The reviewer gets busy and starts approving everything. At that point you have an unsupervised agent and a person to blame.","Decide who approves the result and what they check for. Try it on five real examples and time the review, because a review that takes longer than the task means you should stop.",'Why We Rated AI Resume Screening Higher Risk','why-we-rated-ai-resume-screening-higher-risk'],
+tool:['Skip AI. Automate it.',"You have fixed steps and one right answer. AI makes educated guesses, and you don't want a guess here.","Someone buys an AI product to do what a template, a form or a booking link already does. You'd pay more for a less reliable answer.","Write the steps on one page. Then check the software you already pay for, because there's a decent chance it has this feature and nobody turned it on.",'Not Every Job Needs an Agent','not-every-job-needs-an-agent'],
+process:['Fix the process first.',"Nobody can hand off work that hasn't been agreed on. Apply AI to a crappy process and you get crappy results faster.","AI picks one version of the process and repeats it at volume, including the parts that were wrong.","Sit with the person who does the work and write down what actually happens, step by step. Remove what nobody needs, and take this quiz again with what's left.",'Four Tags That Kept Us From Defaulting to AI','four-tags-that-kept-us-from-defaulting-to-ai'],
+people:['This is a people problem.',"No bot will save you. A new tool gives people one more thing to ignore.","You spend the money, usage looks great in week one, and by month three everyone is back in their spreadsheet.","Ask three of the people involved what gets in their way, and then stop talking. Fix one thing they name before you mention a tool.",'Build With Them, Not For Them','build-with-them-not-for-them'],
+leave:['Leave it alone.',"It happens a few times a year and the steps are fixed. Building something would take longer than doing it.","You spend a weekend automating it, and by the next time it comes around you've forgotten how your automation works.","Save a checklist where you'll find it next time. While you're there, ask whether the task needs to exist at all.",'Four Questions to Ask Before You Build Anything With AI','four-questions-to-ask-before-you-build-anything-with-ai']};
+const K=Object.keys(V);
+function verdict(a){
+ if(a.kind===3||a.ppl===2)return'people';
+ if(a.how>1||a.info===3)return'process';
+ if(a.kind===0)return a.freq===3?'leave':'tool';
+ if(a.kind===2||a.bad>0||a.chk>0||a.info===2||a.freq>1)return'human';
+ return'agent'}
+function open(a){const s=new Set,b={...a};(function f(i){if(i===Q.length)return s.add(verdict(b));const k=Q[i][0];if(a[k]!==undefined)return f(i+1);for(b[k]=0;b[k]<4;b[k]++)f(i+1);delete b[k]})(0);return s}
+function reasons(v,a){const r=[],p=(c,t)=>c&&r.push(t);
+ if(v==='people'){p(a.kind===3,'The task is getting people to agree or change, and software can\'t do that for you.');p(a.ppl===2,'They ignored the last tool. Find out why before you buy another one.')}
+ if(v==='process'){p(a.how===2,'Everyone does it their own way, so there isn\'t one process to hand over.');p(a.how===3,'Nobody could tell you how it gets done today.');p(a.info===3,'The information is scattered and contradicts itself. AI would pick one version and sound confident about it.')}
+ if(v==='tool'||v==='leave'){p(1,'The steps are fixed and there\'s one right answer.');p(v==='leave','It only happens a few times a year.');p(v==='tool'&&a.freq<2,'It happens often enough that automating it pays off.')}
+ if(v==='human'){p(a.kind===2,'It takes judgment, and the experience belongs to a person.');p(a.bad===3,"A wrong result affects someone's job, health or rights.");p(a.bad===2,'A wrong result costs a customer or real money.');p(a.bad===1,'A wrong result means rework.');p(a.info===2,'It uses personal, financial or confidential information.');p(a.chk===1,'Checking the result takes real time.');p(a.chk>1,'Nobody is set up to check the result today.');p(a.freq>1,"It doesn't happen often enough to justify building an agent. A regular AI assistant will do.")}
+ if(v==='agent'){p(1,'Close is good enough, and the work is reading, sorting or drafting.');p(1,'A mistake gets fixed in a minute and is easy to spot.');p(1,'It happens often enough to be worth the setup.')}
+ return r}
+function risk(v,a){if(v==='human'){if(a.chk>1)return"Nobody can check this today, so mistakes will reach people before you know about them. Don't start until someone has the time and the authority to say no.";if(a.bad===3)return"AI starts making a decision about a person's life because it was convenient. Let it gather or draft, and have a person make the call and explain it.";if(a.info===2)return"Someone pastes sensitive information into a personal AI account. Settle which tool is approved and what your agreements allow before anyone tries this."}return V[v][2]}
+function monday(v,a){return V[v][3]+(a.ppl===3&&v!=='people'?" Also, tell the people who do this work. They should hear it from you first.":'')}
+let S={a:{},task:$('task').value,done:false};
+const idx=()=>Q.findIndex(q=>S.a[q[0]]===undefined);
+let at=0;
+function draw(focus){
+ const live=open(S.a);
+ $('quiz').hidden=S.done;$('done').hidden=!S.done;$('fact').hidden=false;
+ if(!S.done){const q=Q[at];$('step').textContent='Question '+(at+1)+' of up to 7';$('q').textContent=q[1];
+  $('opts').innerHTML=q[2].map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${S.a[q[0]]===i}">${esc(o)}</button>`).join('');
+  $('back').hidden=at===0;$('left').textContent=live.size===6?'Six possible verdicts':live.size+' of 6 verdicts still possible';
+  $('list').innerHTML=K.map(k=>`<li class="${live.has(k)?'':'out'}">${V[k][0]}</li>`).join('');if(focus)$('q').focus({preventScroll:true})}
+ else{const v=[...live][0],d=V[v];$('for').textContent=S.task.trim()||'Your task';$('vt').textContent=d[0];$('vl').textContent=d[1];
+  $('why').innerHTML=reasons(v,S.a).map(r=>`<li>${esc(r)}</li>`).join('');$('risk').textContent=risk(v,S.a);$('mon').textContent=monday(v,S.a);$('read').textContent=d[4];$('read').href=N+d[5];
+  $('ans').innerHTML=Q.map((q,i)=>S.a[q[0]]===undefined?'':`<button data-q="${i}"><span>${q[3]}</span><span>${esc(q[2][S.a[q[0]]])}</span><span>Change</span></button>`).join('');
+  if(focus){$('res').scrollIntoView();$('vt').focus({preventScroll:true})}}}
+function next(){const live=open(S.a);if(live.size===1&&(idx()<0||[...live][0]!=='human')){S.done=true}else{const n=idx();if(n<0)S.done=true;else at=n}draw(true)}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.a[Q[at][0]]=+b.dataset.i;next()};
+$('back').onclick=()=>{at=Math.max(0,at-1);for(let i=at;i<Q.length;i++)delete S.a[Q[i][0]];draw(true)};
+$('ans').onclick=e=>{const b=e.target.closest('button');if(!b)return;at=+b.dataset.q;S.done=false;delete S.a[Q[at][0]];draw(true);$('quiz').scrollIntoView()};
+$('again').onclick=()=>{S={a:{},task:'',done:false};at=0;$('task').value='';draw();$('quiz').scrollIntoView();$('task').focus()};
+$('task').oninput=e=>S.task=e.target.value;
+$('chips').innerHTML=TASKS.map(t=>`<button class="pill">${t}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)$('task').value=S.task=b.textContent};
+$('copy').onclick=async()=>{const v=[...open(S.a)][0],t=`Should this even be AI?\n\n${S.task.trim()||'My task'}\nVerdict: ${V[v][0]}\n\n${V[v][1]}\n\nFrom AI, actually. by Aislin Consulting\nhttps://www.aislinconsulting.com`;let m='Copied';try{await navigator.clipboard.writeText(t)}catch{m="Your browser blocked the copy"}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='Copy my verdict',2000)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,at}));
+const start=d=>{if(d?.S){S=d.S;at=d.at||0;$('task').value=S.task}draw()};
+draw();h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
